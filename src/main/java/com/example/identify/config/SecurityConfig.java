@@ -36,6 +36,8 @@ public class SecurityConfig {
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)));
 
+        http.csrf(csrf -> csrf.ignoringRequestMatchers("/logout"));
+
         return http.build();
     }
 
