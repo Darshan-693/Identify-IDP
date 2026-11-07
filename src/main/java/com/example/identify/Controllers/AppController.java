@@ -5,6 +5,7 @@ import com.example.identify.Entities.AppEntity;
 import com.example.identify.Models.ClientApp;
 import com.example.identify.Services.AppService;
 import jakarta.validation.Valid;
+import jakarta.websocket.server.PathParam;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -23,8 +24,8 @@ public class AppController {
         return appService.createApp(appDTO);
     }
 
-    @GetMapping("")
-    ClientApp createApp(@RequestBody String clientId)
+    @GetMapping("/{clientId}")
+    ClientApp createApp(@PathVariable String clientId)
     {
         return appService.getApp(clientId);
     }
