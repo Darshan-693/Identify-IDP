@@ -4,7 +4,9 @@ package com.example.identify.Repositories;
 import com.example.identify.Entities.AppEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface AppRepo extends JpaRepository<AppEntity,String> {
+import java.util.Optional;
 
-    public AppEntity findByClientId(String clientId);
+public interface AppRepo extends JpaRepository<AppEntity,Long> {
+
+    public Optional<AppEntity> findByClientId(String clientId);
 }

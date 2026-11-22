@@ -54,11 +54,9 @@ public class AppService {
 
     public ClientApp getApp(String clientId)
     {
-        AppEntity appEntity = repo.findByClientId(clientId);
-        if(appEntity == null)
-        {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "No Client App exists for the provide clientId");
-        }
+        AppEntity appEntity = repo.findByClientId(clientId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "No client app exists for the provided clientId"));
         List<String> registeredURIs = appRedirectRepo.findRedirectURIsByClientId(clientId);
         return new ClientApp(appEntity, registeredURIs);
     }
