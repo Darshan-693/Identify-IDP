@@ -21,7 +21,7 @@ import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 public class SecurityConfig {
     @Bean
     @Order(2)
-    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain filterChain(HttpSecurity http){
         http.csrf(csrf -> csrf.ignoringRequestMatchers("/login", "/api/users"))
                 .authorizeHttpRequests(auth -> auth.requestMatchers("/error").permitAll()
                         .requestMatchers("/login").permitAll()
