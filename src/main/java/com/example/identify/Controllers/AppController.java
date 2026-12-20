@@ -5,11 +5,10 @@ import com.example.identify.Entities.AppEntity;
 import com.example.identify.Models.ClientApp;
 import com.example.identify.Services.AppService;
 import jakarta.validation.Valid;
-import jakarta.websocket.server.PathParam;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/app")
+@RequestMapping("/api/app")
 public class AppController {
     AppService appService;
 
@@ -25,7 +24,7 @@ public class AppController {
     }
 
     @GetMapping("/{clientId}")
-    ClientApp createApp(@PathVariable String clientId)
+    ClientApp getApp(@PathVariable String clientId)
     {
         return appService.getApp(clientId);
     }
