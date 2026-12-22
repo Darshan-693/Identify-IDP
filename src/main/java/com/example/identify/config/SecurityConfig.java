@@ -21,24 +21,39 @@ import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 public class SecurityConfig {
     @Bean
     @Order(2)
-    SecurityFilterChain filterChain(HttpSecurity http){
-        http.csrf(csrf -> csrf.ignoringRequestMatchers("/login", "/api/users"))
-                .authorizeHttpRequests(auth -> auth.requestMatchers("/error").permitAll()
-                        .requestMatchers("/login").permitAll()
-                        .requestMatchers(HttpMethod.POST,"/api/users").permitAll()
-                        .anyRequest().authenticated())
+    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+
+        http
+                .csrf(csrf -> csrf
+                        .ignoringRequestMatchers("/api/users", "/api/app")
+                )
+
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/error", "/login").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/users").permitAll()
+                        .anyRequest().authenticated()
+                )
+
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .usernameParameter("email")
+                        .passwordParameter("password")
+                        .permitAll()
+                )
+
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
-                        .sessionFixation(fix -> fix.changeSessionId()))   // rotate ID on login
+                        .sessionFixation(fix -> fix.changeSessionId())
+                )
+
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .invalidateHttpSession(true)
                         .deleteCookies("JSESSIONID")
-                        .logoutSuccessHandler((req, res, auth) -> res.setStatus(HttpServletResponse.SC_OK)))
-                .exceptionHandling(ex -> ex
-                        .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)));
-
-        http.csrf(csrf -> csrf.ignoringRequestMatchers("/logout","/api/app"));
+                        .logoutSuccessHandler((req, res, auth) ->
+                                res.setStatus(HttpServletResponse.SC_OK)
+                        )
+                );
 
         return http.build();
     }
