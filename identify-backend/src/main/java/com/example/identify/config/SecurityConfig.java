@@ -27,6 +27,11 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf
                         .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+                        .ignoringRequestMatchers(
+                                "/api/users",
+                                "/login",
+                                "/api/app"
+                        )
                 )
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/error", "/login", "/csrf").permitAll()
