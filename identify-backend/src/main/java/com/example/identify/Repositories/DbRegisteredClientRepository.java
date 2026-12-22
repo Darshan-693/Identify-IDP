@@ -47,7 +47,9 @@ public class DbRegisteredClientRepository implements RegisteredClientRepository 
     }
 
     private RegisteredClient toRegisteredClient(AppEntity app) {
-        if (!app.isEnabled()) return null;
+        if (!app.isEnabled() || app.getType() != AppType.PUBLIC) {
+            return null;
+        }
 
         List<String> redirectUris = redirectRepo.findRedirectURIsByClientId(app.getClientId());
         if (redirectUris.isEmpty()) return null;   // the builder throws if there are none
